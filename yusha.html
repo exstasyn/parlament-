@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>255 №-li Məktəb Parlamenti</title>
+<meta name="description" content="255 №-li məktəbin Şagird Parlamenti portalı: anonim müraciətlər, sorğular, üzv paneli.">
+<style>
+/* ===== DİZAYN AYARLARI: şrift və rəngləri buradan dəyişə bilərsən ===== */
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bg: #f3f5fa;
+  --card: #ffffff;
+  --text: #1a2133;
+  --muted: #667089;
+  --accent: #2b59d9;
+  --accent-soft: rgba(43, 89, 217, .10);
+  --accent-text: #ffffff;
+  --border: #dde2ee;
+  --ok: #178a52;
+  --warn: #c77c0a;
+  --bad: #d23b3b;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1320; --card: #181e30; --text: #e8ecf6; --muted: #98a1ba;
+    --accent: #7391ff; --accent-soft: rgba(115, 145, 255, .14); --accent-text: #0c1124;
+    --border: #283049; --ok: #3fc783; --warn: #e2a13a; --bad: #ff6b6b;
+  }
+}
+/* ===================================================================== */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+header { padding: 18px 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+header h1 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+header p { margin: 2px 0 0; color: var(--muted); font-size: .82rem; }
+.chip { flex: none; padding: 4px 12px; border-radius: 99px; font-size: .78rem; font-weight: 600;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); white-space: nowrap; }
+nav.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+nav.tabs::-webkit-scrollbar { display: none; }
+nav.tabs button { flex: 1 0 auto; padding: 10px 14px; border: 1px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 10px; font: inherit; font-size: .9rem; cursor: pointer; white-space: nowrap; }
+nav.tabs button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+main { padding-bottom: 40px; }
+section.tab { display: none; }
+section.tab.active { display: block; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+.card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+label { display: block; font-size: .85rem; color: var(--muted); margin: 10px 0 4px; }
+input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); color: var(--text); font: inherit; }
+textarea { min-height: 110px; resize: vertical; }
+.btn { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 10px; background: var(--accent);
+  color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; }
+.btn.small { width: auto; padding: 8px 14px; margin-top: 8px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn.danger { background: transparent; color: var(--bad); border: 1px solid var(--bad); }
+.btn:disabled { opacity: .55; cursor: default; }
+.note { font-size: .82rem; color: var(--muted); margin: 8px 0 0; }
+.msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: .9rem; display: none; }
+.msg.show { display: block; }
+.msg.ok { background: rgba(23,138,82,.12); color: var(--ok); }
+.msg.err { background: rgba(210,59,59,.12); color: var(--bad); }
+.code { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; text-align: center; padding: 12px; margin: 10px 0;
+  background: var(--bg); border: 1px dashed var(--accent); border-radius: 10px; user-select: all; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .75rem; font-weight: 600;
+  background: var(--bg); border: 1px solid var(--border); }
+.badge.yeni, .badge.gozleyir { color: var(--warn); }
+.badge.baxilir, .badge.sedr { color: var(--accent); }
+.badge.cavablandi, .badge.uzv, .badge.acik { color: var(--ok); }
+.badge.redd, .badge.bagli { color: var(--bad); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .8rem; color: var(--muted); }
+.text { white-space: pre-wrap; word-break: break-word; }
+.reply { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--ok); background: var(--bg); border-radius: 6px; font-size: .92rem; }
+.hidden { display: none !important; }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.pills button { padding: 7px 13px; border-radius: 99px; border: 1px solid var(--border); background: var(--card); color: var(--text);
+  font: inherit; font-size: .82rem; cursor: pointer; }
+.pills button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.opt { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.bar { position: relative; margin-top: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg); overflow: hidden; font-size: .92rem; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent-soft); }
+.bar span { position: relative; display: flex; justify-content: space-between; gap: 10px; }
+details.card summary { cursor: pointer; font-weight: 600; }
+.inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.inline select { width: auto; flex: 1; min-width: 140px; }
+footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 0 16px 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>255 №-li Məktəb Parlamenti</h1>
+    <p>Səsini eşitdir. Müraciətlər anonimdir.</p>
+  </div>
+  <span class="chip" id="who">Qonaq</span>
+</header>
+
+<nav class="tabs">
+  <button data-tab="yaz" class="active">Müraciət</button>
+  <button data-tab="izle">İzlə</button>
+  <button data-tab="sorgu">Sorğular</button>
+  <button data-tab="panel" id="panelTab" class="hidden">Panel<span id="pendingBadge"></span></button>
+  <button data-tab="hesab">Hesab</button>
+</nav>
+
+<main>
+
+  <!-- MÜRACİƏT YAZ (hamı üçün, giriş yoxdur) -->
+  <section class="tab active" id="tab-yaz">
+    <div class="card" id="formCard">
+      <h3>Anonim müraciət</h3>
+      <label for="kat">Kateqoriya</label>
+      <select id="kat">
+        <option>İdman</option>
+        <option>Dərs və imtahan</option>
+        <option>Məktəbin təmiri</option>
+        <option>Təhlükəsizlik</option>
+        <option>Yemək</option>
+        <option>Təklif</option>
+        <option>Digər</option>
+      </select>
+      <label for="metn">Müraciətin</label>
+      <textarea id="metn" maxlength="2000" placeholder="Fikrini, şikayətini və ya təklifini yaz (ən az 10 simvol)"></textarea>
+      <div class="note"><span id="say">0</span> / 2000</div>
+      <button class="btn" id="gonder">Göndər</button>
+      <div class="msg" id="formMsg"></div>
+      <p class="note">Giriş tələb olunmur. Ad, sinif və ya başqa şəxsi məlumat soruşulmur.</p>
+    </div>
+
+    <div class="card hidden" id="successCard">
+      <h3>Müraciətin göndərildi ✔</h3>
+      <p class="note">Bu izləmə kodunu mütləq saxla. Müraciətin statusuna və cavaba onunla baxa bilərsən. Kodu itirsən, bərpa etmək mümkün deyil.</p>
+      <div class="code" id="codeBox"></div>
+      <button class="btn small ghost" id="copyBtn">Kodu kopyala</button>
+      <button class="btn small" id="againBtn">Yeni müraciət</button>
+    </div>
+  </section>
+
+  <!-- İZLƏ -->
+  <section class="tab" id="tab-izle">
+    <div class="card">
+      <label for="kodInput" style="margin-top:0">İzləmə kodu</label>
+      <input id="kodInput" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+      <button class="btn" id="axtar">Yoxla</button>
+      <div class="msg" id="trackMsg"></div>
+    </div>
+    <div id="trackResult"></div>
+  </section>
+
+  <!-- SORĞULAR (təsdiqlənmiş üzvlər üçün) -->
+  <section class="tab" id="tab-sorgu">
+    <div id="sorguBox"></div>
+  </section>
+
+  <!-- PANEL (admin və sədr) -->
+  <section class="tab" id="tab-panel">
+    <div class="pills" id="subnav">
+      <button data-sub="mur" class="active">Müraciətlər</button>
+      <button data-sub="sor">Sorğular</button>
+      <button data-sub="uzv" id="uzvSub" class="hidden">Üzvlər</button>
+    </div>
+
+    <div class="sub active" id="sub-mur">
+      <div class="pills" id="filters">
+        <button data-f="hamisi" class="active">Hamısı</button>
+        <button data-f="yeni">Yeni</button>
+        <button data-f="baxilir">Baxılır</button>
+        <button data-f="cavablandi">Cavablandı</button>
+      </div>
+      <div class="msg" id="murMsg"></div>
+      <div id="murList"></div>
+    </div>
+
+    <div class="sub hidden" id="sub-sor">
+      <div class="card">
+        <h3>Yeni sorğu</h3>
+        <label for="sSual" style="margin-top:0">Sual</label>
+        <input id="sSual" maxlength="200" placeholder="Məsələn: Hansı idman növünü istəyirsən?">
+        <label for="sVar">Variantlar (hər sətirdə biri, 2-6 variant)</label>
+        <textarea id="sVar" placeholder="Futbol&#10;Voleybol&#10;Basketbol"></textarea>
+        <button class="btn" id="sYarat">Sorğunu yarat</button>
+        <div class="msg" id="sMsg"></div>
+      </div>
+      <div id="sorList"></div>
+    </div>
+
+    <div class="sub hidden" id="sub-uzv">
+      <p class="note" style="margin:0 0 10px">Yeni girənlər "Təsdiq gözləyir" statusunda olur. Tanıdığın şagirdlərə "Üzv", sədrə "Sədr" rolu ver.</p>
+      <div class="msg" id="uzvMsg"></div>
+      <div id="uzvList"></div>
+    </div>
+  </section>
+
+  <!-- HESAB -->
+  <section class="tab" id="tab-hesab">
+    <div id="hesabBox"></div>
+  </section>
+
+</main>
+</div>
+
+<footer>Şagird Parlamenti · 255 №-li məktəb</footer>
+
+<!-- Sadə interfeys: Firebase yüklənməsə belə tablar və sayğac işləyir -->
+<script>
+document.addEventListener("click", function (e) {
+  var t = e.target.closest("[data-tab]");
+  if (t) {
+    document.querySelectorAll("nav.tabs button").forEach(function (x) { x.classList.toggle("active", x === t); });
+    document.querySelectorAll("section.tab").forEach(function (s) { s.classList.toggle("active", s.id === "tab-" + t.dataset.tab); });
+    window.scrollTo(0, 0);
+    return;
+  }
+  var s = e.target.closest("[data-sub]");
+  if (s) {
+    document.querySelectorAll("#subnav button").forEach(function (x) { x.classList.toggle("active", x === s); });
+    document.querySelectorAll(".sub").forEach(function (p) {
+      var on = p.id === "sub-" + s.dataset.sub;
+      p.classList.toggle("hidden", !on);
+      p.classList.toggle("active", on);
+    });
+  }
+});
+document.getElementById("metn").addEventListener("input", function () {
+  document.getElementById("say").textContent = document.getElementById("metn").value.length;
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, addDoc, collection, query, orderBy, getDocs,
+         serverTimestamp, writeBatch, increment }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCy8_gSaTB2oi5J5roGpWZj29vK9o6re9c",
+  authDomain: "parlamentportal.firebaseapp.com",
+  projectId: "parlamentportal",
+  storageBucket: "parlamentportal.firebasestorage.app",
+  messagingSenderId: "754883240235",
+  appId: "1:754883240235:web:ed8695f76e68beaa01e56e"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// Admin hesabının UID-i (qaydalardakı ilə eyni olmalıdır)
+const ADMIN_UID = "zUVDongMbgRNjj3wTAb7KGUFcID3";
+
+const $ = (id) => document.getElementById(id);
+const STATUS = { yeni: "Yeni", baxilir: "Baxılır", cavablandi: "Cavablandı" };
+const ROL = { admin: "Admin", sedr: "Sədr", uzv: "Üzv", gozleyir: "Təsdiq gözləyir", redd: "Rədd edilib", xeta: "Xəta" };
+
+let me = null; // { uid, email, rol }
+const isAdmin = () => !!me && me.rol === "admin";
+const isStaff = () => !!me && (me.rol === "admin" || me.rol === "sedr");
+const isMember = () => isStaff() || (!!me && me.rol === "uzv");
+
+/* ---------- köməkçilər ---------- */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c);
+  return e;
+}
+function showMsg(el, text, type) { el.textContent = text; el.className = "msg show " + (type || "err"); }
+function hideMsg(el) { el.className = "msg"; el.textContent = ""; }
+function fmtDate(ts) {
+  try { return ts.toDate().toLocaleString("az", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return ""; }
+}
+function go(tab) { const b = document.querySelector('[data-tab="' + tab + '"]'); if (b) b.click(); }
+function infoCard(text, btnText, onClick) {
+  const c = h("div", { class: "card" }, h("p", { text, style: "margin:0" }));
+  if (btnText) c.append(h("button", { class: "btn small", onclick: onClick, text: btnText }));
+  return c;
+}
+
+const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function newCode() {
+  const b = new Uint8Array(12); crypto.getRandomValues(b);
+  return Array.from(b, (x) => ALPHA[x % 32]).join("");
+}
+const pretty = (c) => c.match(/.{1,4}/g).join("-");
+const clean = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+/* ================= ANONİM MÜRACİƏT ================= */
+$("gonder").addEventListener("click", async () => {
+  hideMsg($("formMsg"));
+  const metn = $("metn").value.trim();
+  const kateqoriya = $("kat").value;
+  if (metn.length < 10) return showMsg($("formMsg"), "Müraciət ən az 10 simvol olmalıdır.");
+  try {
+    const last = Number(localStorage.getItem("sonGonderme") || 0);
+    if (Date.now() - last < 60000) return showMsg($("formMsg"), "Zəhmət olmasa bir dəqiqə gözləyib yenidən cəhd et.");
+  } catch (e) {}
+  $("gonder").disabled = true;
+  const code = newCode();
+  try {
+    await setDoc(doc(db, "muracietler", code), { kateqoriya, metn, status: "yeni", cavab: "", tarix: serverTimestamp() });
+    try { localStorage.setItem("sonGonderme", String(Date.now())); } catch (e) {}
+    $("codeBox").textContent = pretty(code);
+    $("formCard").classList.add("hidden");
+    $("successCard").classList.remove("hidden");
+    $("metn").value = ""; $("say").textContent = "0";
+  } catch (e) { showMsg($("formMsg"), "Göndərmək alınmadı. İnternetini yoxla və yenidən cəhd et."); }
+  $("gonder").disabled = false;
+});
+$("copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("codeBox").textContent); $("copyBtn").textContent = "Kopyalandı ✔"; }
+  catch (e) { $("copyBtn").textContent = "Kodu əllə kopyala"; }
+});
+$("againBtn").addEventListener("click", () => {
+  $("successCard").classList.add("hidden");
+  $("formCard").classList.remove("hidden");
+  $("copyBtn").textContent = "Kodu kopyala";
+});
+
+/* ================= İZLƏ ================= */
+$("axtar").addEventListener("click", async () => {
+  hideMsg($("trackMsg")); $("trackResult").replaceChildren();
+  const code = clean($("kodInput").value);
+  if (code.length !== 12) return showMsg($("trackMsg"), "Kod 12 simvoldan ibarət olmalıdır.");
+  $("axtar").disabled = true;
+  try {
+    const snap = await getDoc(doc(db, "muracietler", code));
+    if (!snap.exists()) showMsg($("trackMsg"), "Bu kodla müraciət tapılmadı.");
+    else {
+      const d = snap.data();
+      const card = h("div", { class: "card" },
+        h("div", { class: "row" },
+          h("span", { text: d.kateqoriya + " · " + fmtDate(d.tarix) }),
+          h("span", { class: "badge " + d.status, text: STATUS[d.status] || d.status })),
+        h("div", { class: "text", text: d.metn }));
+      if (d.cavab) card.append(h("div", { class: "reply" }, h("strong", { text: "Parlamentin cavabı: " }), d.cavab));
+      $("trackResult").append(card);
+    }
+  } catch (e) { showMsg($("trackMsg"), "Yoxlamaq alınmadı. Bir az sonra yenidən cəhd et."); }
+  $("axtar").disabled = false;
+});
+
+/* ================= HESAB / GİRİŞ ================= */
+const gMsg = h("div", { class: "msg" });
+const aMsg = h("div", { class: "msg" });
+
+async function googleLogin() {
+  hideMsg(gMsg);
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+    go("sorgu");
+  } catch (e) {
+    const c = e && e.code;
+    if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return;
+    if (c === "auth/popup-blocked") showMsg(gMsg, "Brauzer pəncərəni blokladı. Pop-up-a icazə verib yenidən cəhd et.");
+    else if (c === "auth/operation-not-allowed") showMsg(gMsg, "Google girişi hələ aktiv deyil. Firebase-də Authentication → Sign-in method → Google açılmalıdır.");
+    else if (c === "auth/unauthorized-domain") showMsg(gMsg, "Bu domen Firebase-də icazəli deyil.");
+    else showMsg(gMsg, "Giriş alınmadı (" + (c || "xəta") + ").");
+  }
+}
+
+function renderAccount() {
+  const box = $("hesabBox"); box.replaceChildren();
+  if (!me) {
+    const em = h("input", { type: "email", autocomplete: "username" });
+    const pw = h("input", { type: "password", autocomplete: "current-password" });
+    const loginBtn = h("button", { class: "btn", text: "Daxil ol", onclick: async () => {
+      hideMsg(aMsg); loginBtn.disabled = true;
+      try { await signInWithEmailAndPassword(auth, em.value.trim(), pw.value); pw.value = ""; }
+      catch (e) { showMsg(aMsg, "E-poçt və ya şifrə yanlışdır."); }
+      loginBtn.disabled = false;
+    } });
+    box.append(
+      h("div", { class: "card" },
+        h("h3", { text: "Üzv girişi" }),
+        h("p", { class: "note", style: "margin-top:0", text: "Parlament üzvləri və sədr Google hesabı ilə daxil olur. Girişdən sonra hesabın admin tərəfindən təsdiqlənməlidir." }),
+        h("button", { class: "btn", text: "Google ilə daxil ol", onclick: googleLogin }),
+        gMsg),
+      h("details", { class: "card" },
+        h("summary", { text: "Admin girişi" }),
+        h("label", { text: "E-poçt" }), em,
+        h("label", { text: "Şifrə" }), pw,
+        loginBtn, aMsg)
+    );
+    return;
+  }
+  const info = {
+    gozleyir: "Hesabın təsdiq gözləyir. Admin təsdiqləyəndən sonra sorğularda iştirak edə biləcəksən.",
+    redd: "Bu hesaba giriş icazəsi verilməyib.",
+    uzv: "Təsdiqlənmiş üzvsən. Sorğularda iştirak edə bilərsən.",
+    sedr: "Sədr kimi müraciətlərə baxa, cavab yaza və sorğu yarada bilərsən.",
+    admin: "Admin kimi bütün bölmələrə çıxışın var.",
+    xeta: "Hesab məlumatını oxumaq alınmadı. Səhifəni yenilə."
+  };
+  box.append(h("div", { class: "card" },
+    h("h3", { text: "Hesabın" }),
+    h("div", { class: "row" }, h("span", { text: me.email || "Admin" }), h("span", { class: "badge " + me.rol, text: ROL[me.rol] || me.rol })),
+    h("p", { class: "note", text: info[me.rol] || "" }),
+    h("button", { class: "btn small ghost", text: "Çıxış", onclick: () => signOut(auth) })));
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { me = null; refreshUI(); return; }
+  const base = { uid: user.uid, email: user.email || "" };
+  if (user.uid === ADMIN_UID) { me = { ...base, rol: "admin" }; refreshUI(); return; }
+  try {
+    const ref = doc(db, "users", user.uid);
+    const s = await getDoc(ref);
+    if (!s.exists()) {
+      await setDoc(ref, { email: user.email || "", ad: user.displayName || "", rol: "gozleyir", tarix: serverTimestamp() });
+      me = { ...base, rol: "gozleyir" };
+    } else me = { ...base, rol: s.data().rol };
+  } catch (e) { me = { ...base, rol: "xeta" }; }
+  refreshUI();
+});
+
+function refreshUI() {
+  $("who").textContent = me ? (ROL[me.rol] || "") : "Qonaq";
+  $("panelTab").classList.toggle("hidden", !isStaff());
+  $("uzvSub").classList.toggle("hidden", !isAdmin());
+  renderAccount();
+  renderSorgu();
+  if (isStaff()) {
+    loadMur(); loadManageSorgu();
+    if (isAdmin()) loadUzv();
+  } else {
+    $("murList").replaceChildren(); $("sorList").replaceChildren(); $("uzvList").replaceChildren();
+    $("pendingBadge").textContent = "";
+    if ($("tab-panel").classList.contains("active")) go("yaz");
+  }
+}
+
+/* ================= SORĞULAR (üzvlər) ================= */
+function resultBars(s) {
+  const say = s.say || {};
+  const total = Object.values(say).reduce((a, b) => a + (Number(b) || 0), 0);
+  const wrap = h("div");
+  s.variantlar.forEach((v, i) => {
+    const n = Number(say[String(i)]) || 0;
+    const pct = total ? Math.round((n * 100) / total) : 0;
+    wrap.append(h("div", { class: "bar" },
+      h("i", { style: "width:" + pct + "%" }),
+      h("span", null, h("span", { text: v }), h("strong", { text: n + " · " + pct + "%" }))));
+  });
+  wrap.append(h("p", { class: "note", text: "Cəmi səs: " + total }));
+  return wrap;
+}
+
+function surveyCard(s, voted, manage) {
+  const card = h("div", { class: "card" },
+    h("div", { class: "row" },
+      h("span", { text: fmtDate(s.tarix) }),
+      h("span", { class: "badge " + (s.aktiv ? "acik" : "bagli"), text: s.aktiv ? "Açıq" : "Bağlı" })),
+    h("h3", { text: s.sual }));
+  const canVote = !manage && s.aktiv && !voted;
+  if (canVote) {
+    const msg = h("div", { class: "msg" });
+    s.variantlar.forEach((v, i) => {
+      card.append(h("button", { class: "opt", text: v, onclick: async (ev) => {
+        const btns = card.querySelectorAll(".opt"); btns.forEach((b) => (b.disabled = true));
+        try {
+          const b = writeBatch(db);
+          b.set(doc(db, "sorgular", s.id, "sesler", me.uid), { secim: String(i) });
+          b.update(doc(db, "sorgular", s.id), { ["say." + i]: increment(1) });
+          await b.commit();
+          renderSorgu();
+        } catch (e) {
+          btns.forEach((x) => (x.disabled = false));
+          showMsg(msg, "Səs verilmədi. Artıq səs vermisən və ya sorğu bağlanıb.");
+        }
+      } }));
+    });
+    card.append(msg, h("p", { class: "note", text: "Səs verəndən sonra nəticəni görəcəksən. Kimin nəyə səs verdiyi göstərilmir." }));
+  } else {
+    card.append(resultBars(s));
+    if (!manage && voted) card.append(h("p", { class: "note", text: "Səsin qəbul edildi ✔" }));
+  }
+  return card;
+}
+
+let sorguToken = 0;
+async function renderSorgu() {
+  const box = $("sorguBox"); box.replaceChildren();
+  const my = ++sorguToken;
+  if (!me) { box.append(infoCard("Sorğularda iştirak etmək üçün üzv kimi daxil ol.", "Daxil ol", () => go("hesab"))); return; }
+  if (me.rol === "gozleyir") { box.append(infoCard("Hesabın admin təsdiqini gözləyir. Təsdiqlənəndən sonra sorğular burada görünəcək.")); return; }
+  if (me.rol === "redd") { box.append(infoCard("Bu hesaba giriş icazəsi verilməyib.")); return; }
+  if (!isMember()) { box.append(infoCard("Hesab məlumatı oxunmadı. Səhifəni yenilə.")); return; }
+  box.append(h("p", { class: "note", text: "Yüklənir..." }));
+  try {
+    const snap = await getDocs(query(collection(db, "sorgular"), orderBy("tarix", "desc")));
+    const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const votes = await Promise.all(items.map(async (s) => {
+      try { return (await getDoc(doc(db, "sorgular", s.id, "sesler", me.uid))).exists(); } catch (e) { return false; }
+    }));
+    if (my !== sorguToken) return;
+    box.replaceChildren();
+    if (!items.length) { box.append(h("p", { class: "note", text: "Hələ sorğu yoxdur." })); return; }
+    items.forEach((s, i) => box.append(surveyCard(s, votes[i], false)));
+  } catch (e) {
+    if (my !== sorguToken) return;
+    box.replaceChildren(h("p", { class: "msg show err", text: "Sorğuları yükləmək alınmadı." }));
+  }
+}
+
+/* ================= PANEL: MÜRACİƏTLƏR ================= */
+let allMur = [], murFilter = "hamisi";
+document.querySelectorAll("#filters button").forEach((b) => {
+  b.addEventListener("click", () => {
+    murFilter = b.dataset.f;
+    document.querySelectorAll("#filters button").forEach((x) => x.classList.toggle("active", x === b));
+    renderMur();
+  });
+});
+async function loadMur() {
+  hideMsg($("murMsg"));
+  try {
+    const snap = await getDocs(query(collection(db, "muracietler"), orderBy("tarix", "desc")));
+    allMur = snap.docs.map((s) => ({ id: s.id, ...s.data() }));
+    renderMur();
+  } catch (e) { showMsg($("murMsg"), "Siyahını açmaq icazəsi yoxdur."); }
+}
+function renderMur() {
+  const box = $("murList"); box.replaceChildren();
+  const items = allMur.filter((x) => murFilter === "hamisi" || x.status === murFilter);
+  if (!items.length) { box.append(h("p", { class: "note", text: "Burada müraciət yoxdur." })); return; }
+  items.forEach((x) => {
+    const badge = h("span", { class: "badge " + x.status, text: STATUS[x.status] || x.status });
+    const sel = h("select", { style: "margin-top:10px" },
+      Object.entries(STATUS).map(([k, v]) => h("option", { value: k, text: v, selected: k === x.status })));
+    const ta = h("textarea", { placeholder: "Cavab (müraciət edən izləmə kodu ilə görəcək)", style: "min-height:70px;margin-top:8px" });
+    ta.value = x.cavab || "";
+    const info = h("span", { class: "note", style: "margin-left:10px" });
+    const save = h("button", { class: "btn small", text: "Yadda saxla", onclick: async () => {
+      save.disabled = true; info.textContent = "";
+      try {
+        await updateDoc(doc(db, "muracietler", x.id), { status: sel.value, cavab: ta.value.trim() });
+        x.status = sel.value; x.cavab = ta.value.trim();
+        badge.className = "badge " + x.status; badge.textContent = STATUS[x.status];
+        info.textContent = "Saxlandı ✔";
+      } catch (e) { info.textContent = "Saxlamaq alınmadı."; }
+      save.disabled = false;
+    } });
+    const card = h("div", { class: "card" },
+      h("div", { class: "row" }, h("span", { text: x.kateqoriya + " · " + fmtDate(x.tarix) }), badge),
+      h("div", { class: "text", text: x.metn }), sel, ta, save, info);
+    if (isAdmin()) card.append(h("button", { class: "btn small danger", style: "margin-left:8px", text: "Sil", onclick: async () => {
+      if (!confirm("Bu müraciət silinsin?")) return;
+      try { await deleteDoc(doc(db, "muracietler", x.id)); allMur = allMur.filter((m) => m.id !== x.id); renderMur(); }
+      catch (e) { info.textContent = "Silmək alınmadı."; }
+    } }));
+    box.append(card);
+  });
+}
+
+/* ================= PANEL: SORĞULARI İDARƏ ET ================= */
+$("sYarat").addEventListener("click", async () => {
+  hideMsg($("sMsg"));
+  const sual = $("sSual").value.trim();
+  const vars = $("sVar").value.split("\n").map((s) => s.trim()).filter(Boolean);
+  if (!sual) return showMsg($("sMsg"), "Sualı yaz.");
+  if (vars.length < 2 || vars.length > 6) return showMsg($("sMsg"), "2 ilə 6 arası variant yaz (hər sətirdə biri).");
+  if (vars.some((v) => v.length > 80)) return showMsg($("sMsg"), "Variant 80 simvoldan uzun olmasın.");
+  const say = {}; vars.forEach((_, i) => (say[String(i)] = 0));
+  $("sYarat").disabled = true;
+  try {
+    await addDoc(collection(db, "sorgular"), { sual, variantlar: vars, aktiv: true, say, yaradan: me.uid, tarix: serverTimestamp() });
+    $("sSual").value = ""; $("sVar").value = "";
+    showMsg($("sMsg"), "Sorğu yaradıldı ✔", "ok");
+    loadManageSorgu(); renderSorgu();
+  } catch (e) { showMsg($("sMsg"), "Sorğunu yaratmaq alınmadı."); }
+  $("sYarat").disabled = false;
+});
+
+async function loadManageSorgu() {
+  const box = $("sorList");
+  try {
+    const snap = await getDocs(query(collection(db, "sorgular"), orderBy("tarix", "desc")));
+    box.replaceChildren();
+    if (snap.empty) { box.append(h("p", { class: "note", text: "Hələ sorğu yoxdur." })); return; }
+    snap.docs.forEach((d) => {
+      const s = { id: d.id, ...d.data() };
+      const card = surveyCard(s, false, true);
+      const info = h("span", { class: "note", style: "margin-left:10px" });
+      card.append(h("button", { class: "btn small ghost", text: s.aktiv ? "Bağla" : "Yenidən aç", onclick: async () => {
+        try { await updateDoc(doc(db, "sorgular", s.id), { aktiv: !s.aktiv }); loadManageSorgu(); renderSorgu(); }
+        catch (e) { info.textContent = "Alınmadı."; }
+      } }));
+      if (isAdmin()) card.append(h("button", { class: "btn small danger", style: "margin-left:8px", text: "Sil", onclick: async () => {
+        if (!confirm("Sorğu silinsin?")) return;
+        try { await deleteDoc(doc(db, "sorgular", s.id)); loadManageSorgu(); renderSorgu(); }
+        catch (e) { info.textContent = "Silmək alınmadı."; }
+      } }));
+      card.append(info);
+      box.append(card);
+    });
+  } catch (e) { box.replaceChildren(h("p", { class: "msg show err", text: "Sorğuları yükləmək alınmadı." })); }
+}
+
+/* ================= PANEL: ÜZVLƏR (admin) ================= */
+async function loadUzv() {
+  const box = $("uzvList"); hideMsg($("uzvMsg"));
+  try {
+    const snap = await getDocs(query(collection(db, "users"), orderBy("tarix", "desc")));
+    const users = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const order = { gozleyir: 0, uzv: 1, sedr: 1, redd: 2 };
+    users.sort((a, b) => (order[a.rol] ?? 3) - (order[b.rol] ?? 3));
+    const pending = users.filter((u) => u.rol === "gozleyir").length;
+    $("pendingBadge").textContent = pending ? " (" + pending + ")" : "";
+    box.replaceChildren();
+    if (!users.length) { box.append(h("p", { class: "note", text: "Hələ heç kim daxil olmayıb." })); return; }
+    users.forEach((u) => {
+      const sel = h("select", null,
+        Object.entries({ gozleyir: "Təsdiq gözləyir", uzv: "Üzv", sedr: "Sədr", redd: "Rədd et" })
+          .map(([k, v]) => h("option", { value: k, text: v, selected: k === u.rol })));
+      const info = h("span", { class: "note" });
+      const save = h("button", { class: "btn small", text: "Saxla", onclick: async () => {
+        save.disabled = true; info.textContent = "";
+        try { await updateDoc(doc(db, "users", u.id), { rol: sel.value }); u.rol = sel.value; info.textContent = "Saxlandı ✔"; loadUzv(); }
+        catch (e) { info.textContent = "Alınmadı."; }
+        save.disabled = false;
+      } });
+      box.append(h("div", { class: "card" },
+        h("div", { class: "row" }, h("span", { text: fmtDate(u.tarix) }), h("span", { class: "badge " + u.rol, text: ROL[u.rol] || u.rol })),
+        h("strong", { text: u.ad || "(adsız)" }),
+        h("div", { class: "note", style: "margin:2px 0 0", text: u.email }),
+        h("div", { class: "inline" }, sel, save, info)));
+    });
+  } catch (e) { showMsg($("uzvMsg"), "Üzvlərin siyahısını açmaq alınmadı."); }
+}
+</script>
+</body>
+</html>
