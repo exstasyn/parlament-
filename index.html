@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>255 №-li Məktəb Parlamenti</title>
+<meta name="description" content="255 №-li məktəbin Şagird Parlamenti: anonim müraciət qutusu.">
+<style>
+/* ===== DİZAYN AYARLARI: şrift və rəngləri buradan dəyişə bilərsən ===== */
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #6b7489;
+  --accent: #2b59d9;
+  --accent-text: #ffffff;
+  --border: #dde2ee;
+  --ok: #1d9a5b;
+  --warn: #d98a1d;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11151f; --card: #1a2030; --text: #e8ecf5; --muted: #98a1b8;
+    --accent: #6c8cff; --accent-text: #0e1220; --border: #2a3248;
+  }
+}
+/* ===================================================================== */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; }
+header { padding: 20px 16px 8px; text-align: center; }
+header h1 { margin: 0; font-size: 1.35rem; }
+header p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+nav { display: flex; gap: 8px; padding: 12px 16px; max-width: 640px; margin: 0 auto; }
+nav button { flex: 1; padding: 10px 6px; border: 1px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 10px; font: inherit; font-size: .9rem; cursor: pointer; }
+nav button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+main { max-width: 640px; margin: 0 auto; padding: 0 16px 40px; }
+section { display: none; }
+section.active { display: block; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+label { display: block; font-size: .85rem; color: var(--muted); margin: 10px 0 4px; }
+input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); color: var(--text); font: inherit; }
+textarea { min-height: 120px; resize: vertical; }
+.btn { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 10px; background: var(--accent);
+  color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; }
+.btn.small { width: auto; padding: 8px 14px; margin-top: 8px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn:disabled { opacity: .55; cursor: default; }
+.note { font-size: .82rem; color: var(--muted); margin-top: 8px; }
+.msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: .9rem; display: none; }
+.msg.show { display: block; }
+.msg.ok { background: rgba(29,154,91,.12); color: var(--ok); }
+.msg.err { background: rgba(217,60,60,.12); color: #d93c3c; }
+.code { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; text-align: center; padding: 12px; margin: 10px 0;
+  background: var(--bg); border: 1px dashed var(--accent); border-radius: 10px; user-select: all; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .75rem; font-weight: 600;
+  background: var(--bg); border: 1px solid var(--border); }
+.badge.yeni { color: var(--warn); } .badge.baxilir { color: var(--accent); } .badge.cavablandi { color: var(--ok); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .8rem; color: var(--muted); }
+.text { white-space: pre-wrap; word-break: break-word; }
+.reply { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--ok); background: var(--bg); border-radius: 6px; font-size: .92rem; }
+.hidden { display: none !important; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters button { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; font-size: .8rem; cursor: pointer; }
+.filters button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 0 16px 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>255 №-li Məktəb Parlamenti</h1>
+  <p>Səsini eşitdir. Müraciətlər anonimdir.</p>
+</header>
+
+<nav>
+  <button data-tab="yaz" class="active">Müraciət yaz</button>
+  <button data-tab="izle">İzlə</button>
+  <button data-tab="admin">Admin</button>
+</nav>
+
+<main>
+
+  <!-- MÜRACİƏT YAZ -->
+  <section id="tab-yaz" class="active">
+    <div class="card" id="formCard">
+      <label for="kat">Kateqoriya</label>
+      <select id="kat">
+        <option>İdman</option>
+        <option>Dərs və imtahan</option>
+        <option>Məktəbin təmiri</option>
+        <option>Təhlükəsizlik</option>
+        <option>Yemək</option>
+        <option>Təklif</option>
+        <option>Digər</option>
+      </select>
+      <label for="metn">Müraciətin</label>
+      <textarea id="metn" maxlength="2000" placeholder="Fikrini, şikayətini və ya təklifini yaz (ən az 10 simvol)"></textarea>
+      <div class="note"><span id="say">0</span> / 2000</div>
+      <button class="btn" id="gonder">Göndər</button>
+      <div class="msg" id="formMsg"></div>
+      <p class="note">Ad, sinif və ya başqa şəxsi məlumat soruşulmur. Sayt sənin kimliyini saxlamır.</p>
+    </div>
+
+    <div class="card hidden" id="successCard">
+      <strong>Müraciətin göndərildi ✔</strong>
+      <p class="note">Bu izləmə kodunu mütləq saxla. Müraciətin statusuna və cavaba onunla baxa bilərsən. Kodu itirsən, bərpa etmək mümkün deyil.</p>
+      <div class="code" id="codeBox"></div>
+      <button class="btn small ghost" id="copyBtn">Kodu kopyala</button>
+      <button class="btn small" id="againBtn">Yeni müraciət</button>
+    </div>
+  </section>
+
+  <!-- İZLƏ -->
+  <section id="tab-izle">
+    <div class="card">
+      <label for="kodInput">İzləmə kodu</label>
+      <input id="kodInput" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+      <button class="btn" id="axtar">Yoxla</button>
+      <div class="msg" id="trackMsg"></div>
+    </div>
+    <div id="trackResult"></div>
+  </section>
+
+  <!-- ADMİN -->
+  <section id="tab-admin">
+    <div class="card" id="loginCard">
+      <label for="em">E-poçt</label>
+      <input id="em" type="email" autocomplete="username">
+      <label for="pw">Şifrə</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <button class="btn" id="loginBtn">Daxil ol</button>
+      <div class="msg" id="loginMsg"></div>
+    </div>
+
+    <div id="panel" class="hidden">
+      <div class="row">
+        <span id="adminInfo"></span>
+        <button class="btn small ghost" id="logoutBtn" style="margin:0">Çıxış</button>
+      </div>
+      <div class="filters" id="filters">
+        <button data-f="hamisi" class="active">Hamısı</button>
+        <button data-f="yeni">Yeni</button>
+        <button data-f="baxilir">Baxılır</button>
+        <button data-f="cavablandi">Cavablandı</button>
+      </div>
+      <div class="msg" id="panelMsg"></div>
+      <div id="list"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Şagird Parlamenti · 255 №-li məktəb</footer>
+
+<!-- Sadə interfeys: Firebase yüklənməsə belə tablar və sayğac işləyir -->
+<script>
+document.querySelectorAll("nav button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.querySelectorAll("nav button").forEach(function (x) { x.classList.toggle("active", x === b); });
+    document.querySelectorAll("section").forEach(function (s) { s.classList.toggle("active", s.id === "tab-" + b.dataset.tab); });
+  });
+});
+document.getElementById("metn").addEventListener("input", function () {
+  document.getElementById("say").textContent = document.getElementById("metn").value.length;
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, query, orderBy, getDocs, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCy8_gSaTB2oi5J5roGpWZj29vK9o6re9c",
+  authDomain: "parlamentportal.firebaseapp.com",
+  projectId: "parlamentportal",
+  storageBucket: "parlamentportal.firebasestorage.app",
+  messagingSenderId: "754883240235",
+  appId: "1:754883240235:web:ed8695f76e68beaa01e56e"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const $ = (id) => document.getElementById(id);
+const STATUS = { yeni: "Yeni", baxilir: "Baxılır", cavablandi: "Cavablandı" };
+
+/* ---------- ümumi köməkçilər ---------- */
+function showMsg(el, text, type) {
+  el.textContent = text;
+  el.className = "msg show " + (type || "err");
+}
+function hideMsg(el) { el.className = "msg"; el.textContent = ""; }
+
+function fmtDate(ts) {
+  try { return ts.toDate().toLocaleString("az", { dateStyle: "medium", timeStyle: "short" }); }
+  catch (e) { return ""; }
+}
+
+const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 simvol, qarışan hərflər yoxdur
+function newCode() {
+  const b = new Uint8Array(12);
+  crypto.getRandomValues(b);
+  return Array.from(b, (x) => ALPHA[x % 32]).join("");
+}
+const pretty = (c) => c.match(/.{1,4}/g).join("-");
+const clean = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+/* ---------- müraciət göndər ---------- */
+
+$("gonder").addEventListener("click", async () => {
+  hideMsg($("formMsg"));
+  const metn = $("metn").value.trim();
+  const kateqoriya = $("kat").value;
+  if (metn.length < 10) return showMsg($("formMsg"), "Müraciət ən az 10 simvol olmalıdır.");
+
+  try {
+    const last = Number(localStorage.getItem("sonGonderme") || 0);
+    if (Date.now() - last < 60000) return showMsg($("formMsg"), "Zəhmət olmasa bir dəqiqə gözləyib yenidən cəhd et.");
+  } catch (e) {}
+
+  $("gonder").disabled = true;
+  const code = newCode();
+  try {
+    await setDoc(doc(db, "muracietler", code), {
+      kateqoriya, metn, status: "yeni", cavab: "", tarix: serverTimestamp()
+    });
+    try { localStorage.setItem("sonGonderme", String(Date.now())); } catch (e) {}
+    $("codeBox").textContent = pretty(code);
+    $("formCard").classList.add("hidden");
+    $("successCard").classList.remove("hidden");
+    $("metn").value = ""; $("say").textContent = "0";
+  } catch (e) {
+    showMsg($("formMsg"), "Göndərmək alınmadı. İnternetini yoxla və yenidən cəhd et.");
+  }
+  $("gonder").disabled = false;
+});
+
+$("copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("codeBox").textContent); $("copyBtn").textContent = "Kopyalandı ✔"; }
+  catch (e) { $("copyBtn").textContent = "Kodu əllə kopyala"; }
+});
+$("againBtn").addEventListener("click", () => {
+  $("successCard").classList.add("hidden");
+  $("formCard").classList.remove("hidden");
+  $("copyBtn").textContent = "Kodu kopyala";
+});
+
+/* ---------- izlə ---------- */
+$("axtar").addEventListener("click", async () => {
+  hideMsg($("trackMsg")); $("trackResult").innerHTML = "";
+  const code = clean($("kodInput").value);
+  if (code.length !== 12) return showMsg($("trackMsg"), "Kod 12 simvoldan ibarət olmalıdır.");
+  $("axtar").disabled = true;
+  try {
+    const snap = await getDoc(doc(db, "muracietler", code));
+    if (!snap.exists()) { showMsg($("trackMsg"), "Bu kodla müraciət tapılmadı."); }
+    else {
+      const d = snap.data();
+      const card = document.createElement("div");
+      card.className = "card";
+      const row = document.createElement("div");
+      row.className = "row";
+      const left = document.createElement("span");
+      left.textContent = d.kateqoriya + " · " + fmtDate(d.tarix);
+      const badge = document.createElement("span");
+      badge.className = "badge " + d.status;
+      badge.textContent = STATUS[d.status] || d.status;
+      row.append(left, badge);
+      const t = document.createElement("div");
+      t.className = "text"; t.textContent = d.metn;
+      card.append(row, t);
+      if (d.cavab) {
+        const r = document.createElement("div");
+        r.className = "reply";
+        const strong = document.createElement("strong");
+        strong.textContent = "Parlamentin cavabı: ";
+        r.append(strong, document.createTextNode(d.cavab));
+        card.append(r);
+      }
+      $("trackResult").append(card);
+    }
+  } catch (e) { showMsg($("trackMsg"), "Yoxlamaq alınmadı. Bir az sonra yenidən cəhd et."); }
+  $("axtar").disabled = false;
+});
+
+/* ---------- admin ---------- */
+let all = [];
+let filter = "hamisi";
+
+$("loginBtn").addEventListener("click", async () => {
+  hideMsg($("loginMsg"));
+  $("loginBtn").disabled = true;
+  try { await signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value); $("pw").value = ""; }
+  catch (e) { showMsg($("loginMsg"), "E-poçt və ya şifrə yanlışdır."); }
+  $("loginBtn").disabled = false;
+});
+$("logoutBtn").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    $("loginCard").classList.add("hidden");
+    $("panel").classList.remove("hidden");
+    $("adminInfo").textContent = user.email;
+    loadList();
+  } else {
+    $("panel").classList.add("hidden");
+    $("loginCard").classList.remove("hidden");
+    $("list").innerHTML = ""; all = [];
+  }
+});
+
+document.querySelectorAll("#filters button").forEach((b) => {
+  b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    document.querySelectorAll("#filters button").forEach((x) => x.classList.toggle("active", x === b));
+    render();
+  });
+});
+
+async function loadList() {
+  hideMsg($("panelMsg"));
+  try {
+    const snap = await getDocs(query(collection(db, "muracietler"), orderBy("tarix", "desc")));
+    all = snap.docs.map((s) => ({ id: s.id, ...s.data() }));
+    render();
+  } catch (e) {
+    showMsg($("panelMsg"), "Siyahını açmaq icazəsi yoxdur. Bu hesab admin deyil.");
+  }
+}
+
+function render() {
+  const box = $("list");
+  box.innerHTML = "";
+  const items = all.filter((x) => filter === "hamisi" || x.status === filter);
+  if (!items.length) {
+    const p = document.createElement("p");
+    p.className = "note"; p.textContent = "Burada müraciət yoxdur.";
+    box.append(p); return;
+  }
+  items.forEach((x) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const row = document.createElement("div");
+    row.className = "row";
+    const left = document.createElement("span");
+    left.textContent = x.kateqoriya + " · " + fmtDate(x.tarix);
+    const badge = document.createElement("span");
+    badge.className = "badge " + x.status;
+    badge.textContent = STATUS[x.status] || x.status;
+    row.append(left, badge);
+
+    const t = document.createElement("div");
+    t.className = "text"; t.textContent = x.metn;
+
+    const sel = document.createElement("select");
+    sel.style.marginTop = "10px";
+    Object.entries(STATUS).forEach(([k, v]) => {
+      const o = document.createElement("option");
+      o.value = k; o.textContent = v; if (k === x.status) o.selected = true;
+      sel.append(o);
+    });
+
+    const ta = document.createElement("textarea");
+    ta.placeholder = "Cavab (müraciət edən izləmə kodu ilə görəcək)";
+    ta.style.minHeight = "70px"; ta.style.marginTop = "8px";
+    ta.value = x.cavab || "";
+
+    const save = document.createElement("button");
+    save.className = "btn small"; save.textContent = "Yadda saxla";
+    const info = document.createElement("span");
+    info.className = "note"; info.style.marginLeft = "10px";
+
+    save.addEventListener("click", async () => {
+      save.disabled = true; info.textContent = "";
+      try {
+        await updateDoc(doc(db, "muracietler", x.id), { status: sel.value, cavab: ta.value.trim() });
+        x.status = sel.value; x.cavab = ta.value.trim();
+        badge.className = "badge " + x.status;
+        badge.textContent = STATUS[x.status];
+        info.textContent = "Saxlandı ✔";
+      } catch (e) { info.textContent = "Saxlamaq alınmadı."; }
+      save.disabled = false;
+    });
+
+    card.append(row, t, sel, ta, save, info);
+    box.append(card);
+  });
+}
+</script>
+</body>
+</html>
