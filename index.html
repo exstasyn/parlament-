@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="az"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e2a47">
+<title>255 saylı məktəb · Şagird Parlamenti</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e2a47;--bg:#f3f5f8;--line:#dbe2ea;--blue:#0b5394;--mut:#5b6b7d;--ok:#1f9d63;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;border-bottom:4px solid;border-image:linear-gradient(90deg,#00b5e2 33%,#ef3340 33% 66%,#509e2f 66%) 1}
+.top{max-width:760px;margin:auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.crest{width:42px;height:42px;border-radius:50%;border:2px solid #e3c36a;display:grid;place-items:center;font-weight:700;color:#e3c36a;flex:none}
+.top h1{font-size:17px;margin:0;line-height:1.2}.top small{opacity:.75}.top .sp2{flex:1}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+nav button{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 13px;font:inherit;font-weight:500;color:var(--ink);cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:760px;margin:auto;padding:12px}
+h3{margin:18px 0 8px;font-size:16px}h2{margin:0 0 6px;font-size:24px;line-height:1.2}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 10px}
+.card h3{margin-top:0}.hero{background:var(--ink);color:#fff;border-radius:10px;padding:20px;margin-bottom:6px}
+.hero p{opacity:.85;margin:0 0 14px}.mut{color:var(--mut)}.ctr{text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.sp{display:flex;justify-content:space-between;gap:8px;align-items:center}
+input,select,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);margin-top:8px}
+.row input,.row select{flex:1;margin-top:0}textarea{resize:vertical}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.b,.g{font:inherit;font-weight:600;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--blue);margin-top:8px}
+.row .b,.row .g{margin-top:0}.b{background:var(--blue);color:#fff}.g{background:#fff;color:var(--blue)}
+.hero .g{background:transparent;color:#fff;border-color:#fff}.hero .b{background:#fff;color:var(--ink);border-color:#fff}
+.lnk{background:none;border:0;color:var(--red);font:inherit;font-size:13px;cursor:pointer;padding:4px 0}
+.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:12px;background:#e8eef5;white-space:nowrap}
+.c-icra{background:#fff1d6}.c-bitib{background:#d9f2e4}.ok{background:#e4f5ec;border-radius:8px;padding:10px;margin-top:10px}
+.code{font:700 20px ui-monospace,monospace;letter-spacing:2px}.ans{background:#eef4fb;border-radius:8px;padding:8px 10px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in}figcaption{padding:6px 8px;font-size:13px}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#cfe0f1;display:grid;place-items:center;font-weight:700;flex:none}
+.mem{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.pw{position:relative;display:block}.dot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#aab4bf;border:2px solid #fff}.dot.on{background:var(--ok)}
+#L-mesajlar{background:#fff;border:1px solid var(--line);border-radius:10px;height:52vh;overflow-y:auto;padding:10px}
+.msg{display:flex;gap:8px;margin-bottom:10px}.msg p{margin:2px 0 0;background:#eef2f7;border-radius:4px 12px 12px 12px;padding:7px 11px;display:inline-block}
+.msg.me p{background:#dcebfa}.seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;padding:8px;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}.bar{height:8px;background:#e8eef5;border-radius:4px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+dialog{border:0;border-radius:12px;padding:18px;max-width:340px;width:92%}dialog::backdrop{background:#0008}
+#ov{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:9}#ov img{max-width:96%;max-height:92%}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.2s;z-index:10;max-width:92%}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="top"><div class="crest">255</div><div><h1>Şagird Parlamenti</h1><small>255 saylı məktəb</small></div><div class="sp2"></div><div id="who"></div></div></header>
+<nav id="nav"></nav><main id="app"></main>
+<dialog id="dlg"><h3 style="margin-top:0">Daxil ol</h3>
+<button class="b" style="width:100%" data-a="gsign">Google ilə daxil ol</button>
+<p class="mut" style="font-size:13px">Şagirdlər və rəhbərlik Google hesabı ilə daxil olur. Admin təsdiqindən sonra hesab aktiv olur.</p>
+<details><summary class="mut">Admin girişi</summary><input id="ae" type="email" placeholder="E-poçt"><input id="ap" type="password" placeholder="Şifrə"><button class="g" style="width:100%" data-a="asign">Admin kimi daxil ol</button></details>
+<button class="lnk" data-a="close">Bağla</button></dialog>
+<div id="ov" data-a="unzoom"><img alt=""></div><div id="toast"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,query,orderBy,limit,where,onSnapshot,serverTimestamp,writeBatch,increment}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* >>> Köhnə index.html-dəki firebaseConfig dəyərlərini bura köçürün <<< */
+const CFG={apiKey:"BURAYA_API_KEY",authDomain:"255parlamentportal.firebaseapp.com",projectId:"255parlamentportal",appId:"BURAYA_APP_ID"};
+const ADMIN='zUVDongMbgRNjj3wTAb7KGUFcID3';
+const app=initializeApp(CFG),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>t?.toDate?t.toDate().toLocaleString('az',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+const T=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)};
+const S={u:null,me:null,tab:'ana',pt:'mur',D:{},voted:{}},U=[],U2=[];
+const isAdmin=()=>S.u?.uid===ADMIN,rol=()=>isAdmin()?'admin':S.me?.rol||'';
+const staff=()=>isAdmin()||(rol()=='sedr'&&!!S.me?.telOK&&S.me.telOK===S.me.telefon);
+const member=()=>isAdmin()||rol()=='uzv'||rol()=='sedr';
+const ROL={admin:'Admin',sedr:'Sədr',uzv:'Üzv',gozleyir:'Təsdiq gözləyir',redd:'Rədd edilib'};
+const ST={plan:'Planlaşdırılır',icra:'İcra olunur',bitib:'Tamamlanıb'},MS={yeni:'Yeni',oxundu:'Baxılır',cavablandi:'Cavablandı',redd:'Rədd edildi'};
+const KOM=['Hüquq və vətəndaşlıq','Təhsil və elm','İdman və sağlam həyat tərzi','Mədəniyyət və incəsənət','Ekologiya','Media və kommunikasiya'];
+const BAD=['sikt','amcıq','qəhbə','orospu','piç','suka','блядь','бля','хуй','пизд'];
+const opts=(o,v)=>Object.entries(o).map(([k,l])=>`<option value="${k}"${k==v?' selected':''}>${l}</option>`).join('');
+const empty=t=>`<p class="mut ctr">${t}</p>`,del=(c,id)=>`<button class="lnk" data-a="del" data-col="${c}" data-id="${id}">Sil</button>`;
+const av=p=>p?.foto?`<img class="av" src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc((p?.ad||'?')[0]).toUpperCase()}</span>`;
+const prof=id=>(S.D.profiller||[]).find(p=>p.id==id),on=p=>!!p.son?.toMillis&&Date.now()-p.son.toMillis()<150000;
+const tag=r=>r&&r!='uzv'?`<span class="chip">${ROL[r]||''}</span>`:'';
+const myName=()=>prof(S.u?.uid)?.ad||S.u?.displayName||(isAdmin()?'Admin':'Üzv');
+const need=m=>`<div class="card"><b>${m}</b><p class="mut">Davam etmək üçün daxil olun.</p><button class="b" data-a="login">Daxil ol</button></div>`;
+const gate=()=>!S.u?need('Bu bölmə təsdiqlənmiş üzvlər üçündür'):!member()?`<div class="card"><b>${rol()=='redd'?'Hesab rədd edilib':'Hesabınız təsdiq gözləyir'}</b><p class="mut">Admin təsdiqlədikdən sonra bu bölmə açılacaq.</p></div>`:null;
+const ans=(c,x,t)=>`<article class="card"><div class="sp"><b>${t}</b><small class="mut">${fmt(x.tarix)}</small></div><p>${esc(x.metn)}</p><select id="s-${x.id}">${opts(MS,x.status)}</select><textarea id="a-${x.id}" rows="2" placeholder="Cavab yazın">${esc(x.cavab)}</textarea><div class="row"><button class="b" data-a="ans" data-col="${c}" data-id="${x.id}">Yadda saxla</button>${isAdmin()?del(c,x.id):''}</div></article>`;
+const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};i.onerror=no;i.src=URL.createObjectURL(f)});
+
+/* ---------- siyahılar ---------- */
+const R={
+elanlar(){const e=$('#L-elanlar');if(e)e.innerHTML=(S.D.elanlar||[]).map(x=>`<article class="card"><div class="sp"><b>${esc(x.basliq)}</b><small class="mut">${fmt(x.tarix)}</small></div><p>${esc(x.metn)}</p>${staff()?del('elanlar',x.id):''}</article>`).join('')||empty('Hələ elan yoxdur.')},
+layiheler(){const e=$('#L-layiheler');if(e)e.innerHTML=(S.D.layiheler||[]).map(x=>`<article class="card"><div class="sp"><b>${esc(x.ad)}</b><span class="chip c-${x.status}">${ST[x.status]||''}</span></div><p>${esc(x.aciqlama)}</p><small class="mut">Məsul: ${esc(x.mesul||'göstərilməyib')}</small>${staff()?`<div class="row"><select data-c="lst" data-id="${x.id}">${opts(ST,x.status)}</select>${isAdmin()?del('layiheler',x.id):''}</div>`:''}</article>`).join('')||empty('Hələ layihə əlavə olunmayıb.')},
+sekiller(){const e=$('#L-sekiller');if(e)e.innerHTML=(S.D.sekiller||[]).map(x=>`<figure><img src="${x.img}" alt="${esc(x.basliq)}" data-a="zoom" loading="lazy"><figcaption>${esc(x.basliq)}${isAdmin()?' '+del('sekiller',x.id):''}</figcaption></figure>`).join('')||empty('Hələ şəkil yoxdur.')},
+mesajlar(){const e=$('#L-mesajlar');if(!e)return;const near=e.scrollHeight-e.scrollTop-e.clientHeight<90;e.innerHTML=[...(S.D.mesajlar||[])].reverse().map(m=>`<div class="msg ${m.uid==S.u?.uid?'me':''}">${av({ad:m.ad,foto:m.foto})}<div><small><b>${esc(m.ad)}</b> ${tag(prof(m.uid)?.rol)} <span class="mut">${fmt(m.tarix)}</span></small><br><p>${esc(m.metn)}</p>${staff()?`<br>${del('mesajlar',m.id)}`:''}</div></div>`).join('')||empty('İlk mesajı siz yazın.');if(near||!e.dataset.s){e.scrollTop=e.scrollHeight;e.dataset.s=1}},
+profiller(){const e=$('#L-profiller');if(!e)return;const L=S.D.profiller||[];e.innerHTML=[...L].sort((a,b)=>on(b)-on(a)||(a.ad||'').localeCompare(b.ad||'')).map(p=>`<div class="mem"><span class="pw">${av(p)}<i class="dot ${on(p)?'on':''}"></i></span><div><b>${esc(p.ad)}</b> ${tag(p.rol)}<br><small class="mut">${esc(p.komissiya||'Komissiya seçilməyib')}</small><br><small class="mut">${on(p)?esc(p.status||'Aktiv'):'Oflayn'}</small>${p.bio?`<br><small>${esc(p.bio)}</small>`:''}</div></div>`).join('')||empty('Hələ profil yoxdur.');const c=$('#cnt');if(c)c.textContent=L.filter(on).length+' onlayn'},
+sorgular(){const e=$('#L-sorgular');if(!e)return;e.innerHTML=(S.D.sorgular||[]).map(q=>{const tot=Object.values(q.say||{}).reduce((a,b)=>a+b,0),v=S.voted[q.id];
+ if(v===undefined&&S.u)getDoc(doc(db,'sorgular',q.id,'sesler',S.u.uid)).then(s=>{S.voted[q.id]=s.exists();R.sorgular()}).catch(()=>{});
+ return `<article class="card"><div class="sp"><b>${esc(q.sual)}</b><span class="chip">${q.aktiv?'Açıq':'Bağlı'}</span></div>${q.variantlar.map((l,i)=>{const n=q.say?.['v'+i]||0,p=tot?Math.round(n*100/tot):0;return `<div class="sp"><span>${esc(l)}</span><small class="mut">${n} səs (${p}%)</small></div><div class="bar"><i style="width:${p}%"></i></div>${q.aktiv&&v===false?`<button class="g" data-a="vote" data-id="${q.id}" data-v="${i}" style="margin:-6px 0 10px">Bu variantı seç</button>`:''}`}).join('')}<small class="mut">${v?'Siz səs vermisiniz. ':''}Cəmi: ${tot} səs</small>${staff()?`<div class="row"><button class="g" data-a="qtog" data-id="${q.id}" data-v="${q.aktiv?0:1}">${q.aktiv?'Sorğunu bağla':'Yenidən aç'}</button>${isAdmin()?del('sorgular',q.id):''}</div>`:''}</article>`}).join('')||empty('Hələ sorğu yoxdur.')},
+fikirler(){const e=$('#L-fikirler');if(!e)return;const L=S.D.fikirler||[];e.innerHTML=S.tab=='pan'?L.map(x=>ans('fikirler',x,(x.tip=='irad'?'İrad':'Təklif')+': '+esc(x.ad))).join('')||empty('Boşdur.'):L.map(x=>`<article class="card"><div class="sp"><b>${x.tip=='irad'?'İrad':'Təklif'}</b><span class="chip">${MS[x.status]}</span></div><p>${esc(x.metn)}</p>${x.cavab?`<div class="ans"><b>Cavab:</b> ${esc(x.cavab)}</div>`:''}</article>`).join('')||empty('Hələ irad və ya təklif göndərməmisiniz.')},
+muracietler(){const e=$('#L-muracietler');if(e)e.innerHTML=(S.D.muracietler||[]).map(x=>ans('muracietler',x,`${esc(x.kateqoriya)}, kod: ${x.id}`)).join('')||empty('Müraciət yoxdur.')},
+users(){const e=$('#L-users');if(e)e.innerHTML=(S.D.users||[]).map(x=>`<article class="card"><div class="sp"><b>${esc(x.ad)}</b><span class="chip">${ROL[x.rol]||x.rol}</span></div><small class="mut">${esc(x.email)}</small><br><small>Nömrə: ${esc(x.telefon||'yazılmayıb')} ${x.telefon?(x.telOK===x.telefon?'(təsdiqlənib)':`<button class="lnk" style="color:var(--blue)" data-a="telok" data-id="${x.id}" data-v="${esc(x.telefon)}">Nömrəni təsdiqlə</button>`):''}</small><div class="row"><select data-c="rol" data-id="${x.id}">${opts({gozleyir:'Gözləyir',uzv:'Üzv',sedr:'Sədr / rəhbərlik',redd:'Rədd et'},x.rol)}</select>${del('users',x.id)}</div></article>`).join('')||empty('İstifadəçi yoxdur.')}};
+R.yu=()=>{const e=$('#L-yu');if(!e)return;e.innerHTML=(S.yu||[{b:1,t:KB[0][1]}]).map(m=>`<div class="msg ${m.b?'':'me'}">${m.b?'<span class="av">Y</span>':''}<div><p>${esc(m.t)}</p></div></div>`).join('');e.scrollTop=e.scrollHeight};
+const fill=k=>R[k]?.();
+
+/* ---------- YushaGPT: hazır suallara cavab verən köməkçi (süni intellekt deyil) ---------- */
+/* Cavabları dəyişmək və ya əlavə etmək üçün aşağıdakı siyahını redaktə edin: [açar sözlər, cavab] */
+const KB=[
+[['salam','sagol','hello','hi'],'Salam! Mən YushaGPT-yəm. Parlament və bu portal haqqında suallara cavab verirəm. Aşağıdakı düymələrdən birini seçə və ya sualınızı yaza bilərsiniz.'],
+[['parlament nedir','sagird parlamenti','parlament ne','nece is','vezife','funksiya'],'Şagird parlamenti şagirdlərin məktəb həyatında fikrini bildirdiyi, təşəbbüs və layihələr irəli sürdüyü könüllü özünüidarə orqanıdır. Şagirdlərin maraqlarını təmsil edir, məktəb rəhbərliyi ilə əlaqə qurur və tədbirlər təşkil edir.'],
+[['muraciet','sikayet','anonim','yaz','gonder'],'Müraciət üçün hesab lazım deyil. "Müraciət" bölməsində kateqoriya seçib mətni yazın və göndərin. Ad və ya e-poçt saxlanmır. Göndərdikdən sonra verilən izləmə kodunu saxlayın.'],
+[['kod','izle','status','cavab','itir'],'"Müraciət" bölməsinin aşağısındakı xanaya 12 simvolluq izləmə kodunu yazın, statusu və cavabı görəcəksiniz. Kod itirilərsə bərpa olunmur, çünki müraciət anonimdir.'],
+[['uzv','qeydiyyat','daxil','giris','google','hesab','qosul'],'Üzv olmaq üçün "Daxil ol" düyməsinə basıb Google hesabı ilə girin. Hesab "Təsdiq gözləyir" statusunda olur. Admin təsdiqləyəndən sonra söhbət, sorğular və profil açılır.'],
+[['tesdiq','gozle','nece vaxt','nə vaxt','ne vaxt','aktiv olmur'],'Hesabı admin əl ilə təsdiqləyir. Təsdiq gecikirsə, parlament rəhbərliyinə yazın. Təsdiq olunanda bölmələr özü açılacaq.'],
+[['sorgu','sec','ses','vote','sorğu','referendum'],'Üzvlər "Sorğular" bölməsində açıq sorğulara hər hesabdan bir dəfə səs verə bilər. Səs verdikdən sonra dəyişdirmək olmur. Nəticədə kimin nəyə səs verdiyi görünmür, yalnız say görünür.'],
+[['irad','teklif','fikir','ideya'],'Üzvlər "İrad və təkliflər" bölməsindən fikir göndərir. Bunu yalnız siz və parlament rəhbərliyi görür. Rəhbərlik cavab yazanda həmin bölmədə görəcəksiniz.'],
+[['komissiya','komisya','bolme'],'Hər üzv "Üzvlər" bölməsində profilində komissiyasını seçir: hüquq və vətəndaşlıq, təhsil və elm, idman və sağlam həyat tərzi, mədəniyyət və incəsənət, ekologiya, media və kommunikasiya.'],
+[['sedr','rehber','prezident','admin','kim idare'],'Admin portalı idarə edir, üzvləri təsdiqləyir. Sədr və rəhbərlik müraciətlərə, irad və təkliflərə cavab verir, sorğu və layihə yaradır. Rəhbərlik səlahiyyəti telefon nömrəsi admin tərəfindən təsdiqlənəndən sonra aktivləşir.'],
+[['nomre','telefon','nömre'],'Profil bölməsində telefon nömrənizi yazın. Admin təsdiqləyənə qədər rəhbərlik səlahiyyətləri aktiv olmur. Nömrəni yalnız admin görür.'],
+[['layihe','proyekt','tedbir','aksiya'],'"Layihələr" bölməsində parlamentin planlaşdırılan, icra olunan və tamamlanmış layihələri göstərilir. Layihələri rəhbərlik əlavə edir. Ideyanız varsa, "İrad və təkliflər" bölməsindən göndərin.'],
+[['sohbet','chat','mesaj','qayda','etika'],'Söhbət yalnız təsdiqlənmiş üzvlər üçündür. Təhqirli sözlər avtomatik bloklanır, rəhbərlik uyğunsuz mesajları silə bilər. Hörmətli ünsiyyət qaydasına əməl edin.'],
+[['gizli','mexfi','mehfuz','melumat','tehlukesiz'],'Anonim müraciətdə heç bir şəxsi məlumat saxlanmır. Üzvlər üçün Google ad və e-poçt saxlanır, bunu yalnız admin görür. Sorğuda səsin kimə aid olduğu nəticədə görünmür.'],
+[['sekil','foto','qalereya'],'"Şəkillər" bölməsində parlament tədbirlərindən fotolar var. Yeni şəkilləri rəhbərlik əlavə edir.'],
+[['kimsen','sen kimsen','yushagpt','ai','suni intellekt','bot'],'Mən YushaGPT-yəm. Süni intellekt deyiləm, hazır suallara cavab verən köməkçiyəm. Cavabım yoxdursa, anonim müraciət göndərə bilərsiniz.']];
+const SUG=['Parlament nədir?','Necə müraciət edim?','Kodumu itirdim','Necə üzv olum?','Sorğuda necə səs verim?','Nömrə nə üçündür?'];
+const norm=t=>t.toLowerCase().replace(/ə/g,'e').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g');
+const reply=q=>{const n=norm(q);let best=null,sc=0;for(const[k,a]of KB){const c=k.filter(w=>n.includes(norm(w))).length;if(c>sc){sc=c;best=a}}
+ return best||'Bu sualın cavabı məndə yoxdur. "Müraciət" bölməsindən anonim yaza və ya parlament rəhbərliyi ilə əlaqə saxlaya bilərsiniz.'};
+
+/* ---------- bölmələr ---------- */
+const V={
+ana:()=>`<section class="hero"><h2>Səsiniz eşidilsin</h2><p>Məktəbin şagird parlamenti ilə əlaqə, layihələr və qərarlar bir yerdə. Müraciət üçün hesab lazım deyil.</p><div class="row"><button class="b" data-a="tab" data-v="mur">Anonim müraciət et</button><button class="g" data-a="tab" data-v="lay">Layihələrə bax</button></div></section><h3>Elanlar</h3>${staff()?`<div class="card"><input id="el-b" maxlength="100" placeholder="Elanın başlığı"><textarea id="el-m" rows="2" maxlength="800" placeholder="Mətn"></textarea><button class="b" data-a="elan">Elan yerləşdir</button></div>`:''}<div id="L-elanlar"></div>`,
+mur:()=>`<div class="card"><h3>Anonim müraciət</h3><p class="mut">Ad, e-poçt və hesab məlumatı saxlanmır. Göndərdikdən sonra izləmə kodunu saxlayın.</p><select id="m-k"><option>Təklif</option><option>Şikayət</option><option>Sual</option><option>Digər</option></select><textarea id="m-t" rows="5" maxlength="2000" placeholder="Müraciətinizi yazın (ən azı 10 simvol)"></textarea><button class="b" data-a="send">Göndər</button><div id="m-r"></div></div><div class="card"><h3>Müraciətimi izlə</h3><div class="row"><input id="tk" maxlength="12" placeholder="12 simvolluq kod"><button class="g" data-a="track">Yoxla</button></div><div id="tk-r"></div></div>`,
+lay:()=>`${staff()?`<div class="card"><h3>Yeni layihə</h3><input id="l-a" maxlength="100" placeholder="Layihənin adı"><textarea id="l-d" rows="3" maxlength="600" placeholder="Qısa təsvir"></textarea><input id="l-m" maxlength="100" placeholder="Məsul şəxs və ya komissiya"><select id="l-s">${opts(ST,'plan')}</select><button class="b" data-a="lnew">Əlavə et</button></div>`:''}<div id="L-layiheler"></div>`,
+sek:()=>`${staff()?`<div class="card"><h3>Şəkil əlavə et</h3><input id="p-t" maxlength="100" placeholder="Şəklin adı"><input id="p-f" type="file" accept="image/*"><button class="b" data-a="pnew">Yüklə</button></div>`:''}<div class="grid" id="L-sekiller"></div>`,
+fik:()=>gate()||`<div class="card"><h3>İrad və ya təklif</h3><p class="mut">Bunu yalnız siz və parlament rəhbərliyi görür.</p><select id="f-t"><option value="teklif">Təklif</option><option value="irad">İrad</option></select><textarea id="f-m" rows="4" maxlength="1000" placeholder="Fikrinizi yazın (ən azı 10 simvol)"></textarea><button class="b" data-a="fsend">Göndər</button></div><h3>Göndərdiklərim</h3><div id="L-fikirler"></div>`,
+soh:()=>gate()||`<div class="sp"><h3 style="margin:0">Parlament söhbəti</h3><small class="mut" id="cnt"></small></div><p class="mut" style="margin:2px 0 8px">Hörmətli ünsiyyət qaydası: təhqirli sözlər avtomatik bloklanır.</p><div id="L-mesajlar"></div><div class="row"><input id="c-m" maxlength="300" placeholder="Mesajınızı yazın"><button class="b" data-a="chat">Göndər</button></div>`,
+sor:()=>gate()||`${staff()?`<div class="card"><h3>Yeni sorğu</h3><input id="q-s" maxlength="200" placeholder="Sual"><textarea id="q-v" rows="3" placeholder="Hər sətirdə bir variant (2–6 variant)"></textarea><button class="b" data-a="qnew">Sorğu yarat</button></div>`:''}<div id="L-sorgular"></div>`,
+uz:()=>{if(!S.u)return need('Üzvlər və profil');const m=S.me||{},p=prof(S.u.uid)||{},ph=`<div class="card"><h3>Telefon nömrəsi</h3><p class="mut">Rəhbərlik səlahiyyətləri nömrə admin tərəfindən təsdiqlənəndən sonra aktivləşir.</p><div class="row"><input id="ph" type="tel" maxlength="20" value="${esc(m.telefon||'')}" placeholder="+994 50 000 00 00"><button class="g" data-a="phone">Saxla</button></div>${m.telefon?`<small class="${m.telOK===m.telefon?'':'mut'}">${m.telOK===m.telefon?'Admin tərəfindən təsdiqlənib':'Admin təsdiqini gözləyir'}</small>`:''}</div>`;
+ if(!member())return gate()+ph;
+ return `<div class="card"><h3>Mənim profilim</h3><div class="mem" style="border:0;padding:0">${av(p.ad?p:{ad:myName(),foto:S.u.photoURL})}<div><b>${esc(myName())}</b> ${tag(rol())}</div></div><select id="u-k"><option value="">Komissiya seçin</option>${KOM.map(k=>`<option${k==p.komissiya?' selected':''}>${k}</option>`).join('')}</select><input id="u-b" maxlength="200" value="${esc(p.bio||'')}" placeholder="Özün haqqında qısa məlumat"><button class="b" data-a="psave">Profili saxla</button><p class="mut" style="margin:10px 0 0">Statusunuz</p><div class="seg">${['Aktiv','Dərsdədir','Məşğuldur'].map(s=>`<button class="${(p.status||'Aktiv')==s?'on':''}" data-a="pst" data-v="${s}">${s}</button>`).join('')}</div></div>${ph}<div class="sp"><h3>Üzvlər</h3><small class="mut" id="cnt"></small></div><div id="L-profiller"></div>`},
+yu:()=>`<div class="sp"><h3 style="margin:0">YushaGPT</h3></div><p class="mut" style="margin:2px 0 8px">Parlament və portal haqqında hazır suallara cavab verir. Süni intellekt deyil.</p><div id="L-yu" style="background:#fff;border:1px solid var(--line);border-radius:10px;height:42vh;overflow-y:auto;padding:10px"></div><div class="row" style="margin:8px 0">${SUG.map(x=>`<button class="g" style="margin:0;padding:5px 10px;font-weight:500" data-a="yask" data-v="${x}">${x}</button>`).join('')}</div><div class="row"><input id="y-m" maxlength="200" placeholder="Sualınızı yazın"><button class="b" data-a="yask">Soruş</button></div>`,
+pan:()=>{if(!staff())return need('Panel yalnız rəhbərlik üçündür');const t=S.pt,B=(k,l)=>`<button class="${t==k?'on':''}" data-a="pt" data-v="${k}">${l}</button>`;return `<div class="seg" style="margin:0 0 10px">${B('mur','Müraciətlər')}${B('fik','İrad/təkliflər')}${isAdmin()?B('us','Üzvlər'):''}</div><div id="L-${t=='mur'?'muracietler':t=='fik'?'fikirler':'users'}"></div>`}};
+const NAV=()=>{const n=[['ana','Ana səhifə'],['mur','Müraciət'],['lay','Layihələr'],['sek','Şəkillər'],['yu','YushaGPT']];if(S.u)n.push(['fik','İrad və təkliflər'],['soh','Söhbət'],['sor','Sorğular'],['uz','Üzvlər']);if(staff())n.push(['pan','Panel']);return n};
+function paint(){const n=NAV();if(!n.some(x=>x[0]==S.tab))S.tab='ana';
+ $('#nav').innerHTML=n.map(([k,l])=>`<button class="${S.tab==k?'on':''}" data-a="tab" data-v="${k}">${l}</button>`).join('');
+ $('#who').innerHTML=S.u?`<div class="row" style="margin:0">${av({ad:myName(),foto:S.u.photoURL})}<button class="g" style="margin:0;padding:6px 12px" data-a="logout">Çıxış</button></div>`:`<button class="g" style="margin:0;padding:6px 12px" data-a="login">Daxil ol</button>`;
+ $('#app').innerHTML=V[S.tab]();Object.keys(R).forEach(fill)}
+
+/* ---------- giriş və abunələr ---------- */
+function watchAll(){U2.splice(0).forEach(f=>f());S.D={};
+ const w=(k,q)=>U2.push(onSnapshot(q,s=>{S.D[k]=s.docs.map(d=>({id:d.id,...d.data()}));fill(k)},e=>console.warn(k,e.code))),C=n=>collection(db,n),D=orderBy('tarix','desc');
+ w('elanlar',query(C('elanlar'),D,limit(10)));w('layiheler',query(C('layiheler'),D));w('sekiller',query(C('sekiller'),D,limit(24)));
+ if(member()){w('sorgular',query(C('sorgular'),D));w('mesajlar',query(C('mesajlar'),D,limit(60)));w('profiller',C('profiller'));
+  w('fikirler',staff()?query(C('fikirler'),D):query(C('fikirler'),where('uid','==',S.u.uid)))}
+ if(staff())w('muracietler',query(C('muracietler'),D,limit(100)));
+ if(isAdmin())w('users',C('users'))}
+async function ensure(){clearInterval(S.hb);if(!member())return;const r=doc(db,'profiller',S.u.uid);
+ try{const s=await getDoc(r);if(!s.exists())await setDoc(r,{ad:S.u.displayName||(isAdmin()?'Admin':S.me?.ad)||'Üzv',foto:S.u.photoURL||'',komissiya:'',bio:'',status:'Aktiv',son:serverTimestamp(),rol:rol()})}catch(e){console.warn(e.code)}
+ const hb=()=>updateDoc(r,{son:serverTimestamp()}).catch(()=>{});hb();S.hb=setInterval(hb,60000)}
+onAuthStateChanged(auth,u=>{U.splice(0).forEach(f=>f());U2.splice(0).forEach(f=>f());clearInterval(S.hb);S.u=u;S.me=null;S.D={};S.voted={};S.k='';
+ if(!u){paint();watchAll();return}
+ U.push(onSnapshot(doc(db,'users',u.uid),async s=>{
+  if(!s.exists()&&!isAdmin()){await setDoc(s.ref,{email:u.email||'',ad:u.displayName||'İstifadəçi',foto:u.photoURL||'',rol:'gozleyir',tarix:serverTimestamp()}).catch(e=>T('Qeydiyyat alınmadı: '+e.code));return}
+  S.me=s.data()||{};const k=[S.me.rol,S.me.telOK,S.me.telefon].join('|');
+  if(k!==S.k){S.k=k;watchAll();ensure();paint()}},e=>{console.warn(e.code);S.me={};watchAll();paint()}))});
+
+/* ---------- əməliyyatlar ---------- */
+const val=id=>$('#'+id)?.value.trim()||'';
+const run=async(f,ok)=>{try{await f();if(ok)T(ok)}catch(e){T('Alınmadı: '+(e.code||e.message))}};
+const A={
+yask:b=>{const q=b?.dataset?.v||val('y-m');if(!q)return;S.yu=[...(S.yu||[{b:1,t:KB[0][1]}]),{t:q},{b:1,t:reply(q)}];$('#y-m')&&($('#y-m').value='');R.yu()},
+tab:b=>{S.tab=b.dataset.v;paint()},pt:b=>{S.pt=b.dataset.v;paint()},login:()=>$('#dlg').showModal(),close:()=>$('#dlg').close(),
+logout:()=>signOut(auth),zoom:b=>{$('#ov img').src=b.src;$('#ov').style.display='grid'},unzoom:()=>{$('#ov').style.display='none'},
+gsign:()=>{$('#dlg').close();signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>T('Giriş alınmadı: '+e.code))},
+asign:()=>signInWithEmailAndPassword(auth,val('ae'),$('#ap').value).then(()=>$('#dlg').close()).catch(e=>T('Giriş alınmadı: '+e.code)),
+send:()=>{const t=val('m-t');if(t.length<10)return T('Müraciət ən azı 10 simvol olmalıdır');
+ const c=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+ run(async()=>{await setDoc(doc(db,'muracietler',c),{kateqoriya:val('m-k'),metn:t,status:'yeni',cavab:'',tarix:serverTimestamp()});$('#m-t').value='';
+  $('#m-r').innerHTML=`<div class="ok">Müraciət qəbul edildi. İzləmə kodunuz:<br><span class="code">${c}</span><br><small class="mut">Bu kodu saxlayın, itirilərsə bərpa olunmur.</small></div>`})},
+track:()=>run(async()=>{const c=val('tk').toLowerCase(),s=c.length==12?await getDoc(doc(db,'muracietler',c)):null,r=$('#tk-r');
+ if(!s?.exists()){r.innerHTML='<p class="mut">Bu kodla müraciət tapılmadı.</p>';return}const x=s.data();
+ r.innerHTML=`<div class="ok"><b>Status: ${MS[x.status]}</b><br>${x.cavab?esc(x.cavab):'Hələ cavab yazılmayıb.'}</div>`}),
+elan:()=>run(async()=>{await addDoc(collection(db,'elanlar'),{basliq:val('el-b'),metn:val('el-m'),tarix:serverTimestamp()});$('#el-b').value=$('#el-m').value=''},'Elan yerləşdirildi'),
+lnew:()=>run(async()=>{await addDoc(collection(db,'layiheler'),{ad:val('l-a'),aciqlama:val('l-d'),mesul:val('l-m'),status:val('l-s'),tarix:serverTimestamp()});$('#l-a').value=$('#l-d').value=$('#l-m').value=''},'Layihə əlavə olundu'),
+pnew:()=>run(async()=>{const f=$('#p-f').files[0];if(!f)throw{message:'Şəkil seçin'};await addDoc(collection(db,'sekiller'),{basliq:val('p-t'),img:await shrink(f),tarix:serverTimestamp()});$('#p-f').value=$('#p-t').value=''},'Şəkil yükləndi'),
+fsend:()=>{const m=val('f-m');if(m.length<10)return T('Ən azı 10 simvol yazın');run(async()=>{await addDoc(collection(db,'fikirler'),{tip:val('f-t'),metn:m,ad:myName(),uid:S.u.uid,tarix:serverTimestamp(),status:'yeni',cavab:''});$('#f-m').value=''},'Göndərildi')},
+chat:()=>{const m=val('c-m');if(!m)return;if(BAD.some(w=>m.toLowerCase().includes(w)))return T('Mesaj etika qaydalarına uyğun deyil');
+ run(async()=>{$('#c-m').value='';await addDoc(collection(db,'mesajlar'),{uid:S.u.uid,ad:myName(),foto:S.u.photoURL||'',metn:m,tarix:serverTimestamp()})})},
+phone:()=>run(()=>updateDoc(doc(db,'users',S.u.uid),{telefon:val('ph')}),'Nömrə yadda saxlanıldı'),
+psave:()=>run(()=>updateDoc(doc(db,'profiller',S.u.uid),{komissiya:val('u-k'),bio:val('u-b')}),'Profil saxlanıldı'),
+pst:b=>run(async()=>{await updateDoc(doc(db,'profiller',S.u.uid),{status:b.dataset.v});paint()}),
+qnew:()=>{const v=val('q-v').split('\n').map(x=>x.trim()).filter(Boolean);if(v.length<2||v.length>6||!val('q-s'))return T('Sual və 2–6 variant yazın');
+ run(async()=>{await addDoc(collection(db,'sorgular'),{sual:val('q-s'),variantlar:v,aktiv:true,say:Object.fromEntries(v.map((_,i)=>['v'+i,0])),yaradan:S.u.uid,tarix:serverTimestamp()});$('#q-s').value=$('#q-v').value=''},'Sorğu yaradıldı')},
+vote:b=>run(async()=>{const id=b.dataset.id,k='v'+b.dataset.v,w=writeBatch(db);w.set(doc(db,'sorgular',id,'sesler',S.u.uid),{secim:k});w.update(doc(db,'sorgular',id),{['say.'+k]:increment(1)});await w.commit();S.voted[id]=true;R.sorgular()},'Səsiniz qəbul edildi'),
+qtog:b=>run(()=>updateDoc(doc(db,'sorgular',b.dataset.id),{aktiv:b.dataset.v=='1'})),
+ans:b=>run(()=>updateDoc(doc(db,b.dataset.col,b.dataset.id),{status:val('s-'+b.dataset.id),cavab:val('a-'+b.dataset.id)}),'Yadda saxlanıldı'),
+telok:b=>run(()=>updateDoc(doc(db,'users',b.dataset.id),{telOK:b.dataset.v}),'Nömrə təsdiqləndi'),
+del:b=>confirm('Silinsin?')&&run(()=>deleteDoc(doc(db,b.dataset.col,b.dataset.id)),'Silindi')};
+const C={lst:e=>run(()=>updateDoc(doc(db,'layiheler',e.dataset.id),{status:e.value}),'Status dəyişdi'),
+rol:e=>run(async()=>{const w=writeBatch(db);w.update(doc(db,'users',e.dataset.id),{rol:e.value});await w.commit();await updateDoc(doc(db,'profiller',e.dataset.id),{rol:e.value}).catch(()=>{})},'Rol dəyişdi')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.(b)});
+document.addEventListener('change',e=>{const b=e.target.closest('[data-c]');if(b)C[b.dataset.c]?.(b)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='c-m')A.chat();if(e.key=='Enter'&&e.target.id=='y-m')A.yask({dataset:{}})});
+setInterval(()=>{if(S.tab=='uz'||S.tab=='soh')R.profiller()},60000);
+paint();
+</script></body></html>
